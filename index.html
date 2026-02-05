@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Materials Hub</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      margin: 0;
+      padding: 10px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h3 {
+      font-size: 1.2rem;
+      margin-top: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 1rem;
+    }
+    button {
+      background: #4a6cff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    button:hover {
+      background: #3a5be0;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #eef1ff;
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 6px;
+      word-wrap: break-word;
+    }
+    a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    @media (max-width: 400px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 Study Materials Hub</h1>
+  <div class="container">
+    <h3>Upload Study Material</h3>
+    <input type="text" id="title" placeholder="Material title" />
+    <input type="file" id="file" />
+    <button onclick="uploadMaterial()">Upload</button>
+
+    <h3>Available Materials</h3>
+    <ul id="materials"></ul>
+  </div>
+
+  <script>
+    function uploadMaterial() {
+      const title = document.getElementById('title').value;
+      const fileInput = document.getElementById('file');
+      const file = fileInput.files[0];
+
+      if (!title || !file) {
+        alert('Please enter title and select a file');
+        return;
+      }
+
+      const url = URL.createObjectURL(file);
+      const list = document.getElementById('materials');
+
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = file.name;
+      link.textContent = title;
+
+      li.appendChild(link);
+      list.appendChild(li);
+
+      document.getElementById('title').value = '';
+      fileInput.value = '';
+    }
+  </script>
+</body>
+</html>
